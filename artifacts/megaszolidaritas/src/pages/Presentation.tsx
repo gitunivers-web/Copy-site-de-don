@@ -1,7 +1,9 @@
 import { Link } from "wouter";
 import { Check, Download } from "lucide-react";
+import { useLanguage } from "@/i18n/LanguageContext";
 
 export default function Presentation() {
+  const { tr } = useLanguage();
   return (
     <>
       {/* Page Header */}
@@ -15,10 +17,10 @@ export default function Presentation() {
       >
         <div className="absolute inset-0 bg-black/60" />
         <div className="relative">
-          <h1 className="text-4xl font-bold mb-3">Présentation</h1>
+          <h1 className="text-4xl font-bold mb-3">{tr.pageHeaders.presentation}</h1>
           <p className="text-gray-200">
-            <Link href="/"><span className="hover:text-orange-400 cursor-pointer">Accueil</span></Link>
-            {" > "} Présentation
+            <Link href="/"><span className="hover:text-orange-400 cursor-pointer">{tr.pageHeaders.home}</span></Link>
+            {" > "} {tr.pageHeaders.presentation}
           </p>
         </div>
       </div>

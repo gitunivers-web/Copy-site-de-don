@@ -1,33 +1,19 @@
-import { Link } from "wouter";
 import { Gift, User, Share2 } from "lucide-react";
-
-const steps = [
-  {
-    icon: Gift,
-    no: "01",
-    title: "Envoyer un don",
-    text: "Vous souhaitez nous aider, apporter une touche à notre action sociale sur le terrain, faite nous parvenir vos dons quelque soit la nature.",
-  },
-  {
-    icon: User,
-    no: "02",
-    title: "Devenir volontaire",
-    text: "Tout le monde peut s'engager auprès de notre organisation. En effet, devenir volontaire est accessible à tous, indépendamment de l'âge, de la nationalité, du sexe, de la condition physique ou sociale.",
-  },
-  {
-    icon: Share2,
-    no: "03",
-    title: "Partager notre Site web",
-    text: "Vous pouvez apporter votre touche à la réalisation de nos actions en permettant à votre entourage de nous connaitre. Un simple partage suffit.",
-  },
-];
+import { useLanguage } from "@/i18n/LanguageContext";
 
 export function HowToHelpSection() {
+  const { tr } = useLanguage();
+
+  const steps = [
+    { icon: Gift, no: "01", title: tr.howToHelp.step1title, text: tr.howToHelp.step1text },
+    { icon: User, no: "02", title: tr.howToHelp.step2title, text: tr.howToHelp.step2text },
+    { icon: Share2, no: "03", title: tr.howToHelp.step3title, text: tr.howToHelp.step3text },
+  ];
+
   return (
     <section className="py-16 bg-white">
       <div className="max-w-7xl mx-auto px-4">
         <div className="grid grid-cols-1 md:grid-cols-2 gap-12 items-center">
-          {/* Image */}
           <div className="relative">
             <img
               src="https://images.unsplash.com/photo-1593113598332-cd288d649433?w=700&q=80&fit=crop"
@@ -37,14 +23,11 @@ export function HowToHelpSection() {
             />
           </div>
 
-          {/* Content */}
           <div>
             <h2 className="text-3xl font-bold text-gray-800 mb-8">
-              <span className="text-orange-500">Comment Nous Aider</span> ?
+              <span className="text-orange-500">{tr.howToHelp.title1}</span>{tr.howToHelp.title2}
             </h2>
-            <p className="text-gray-600 mb-8">
-              Nous acceptons les dons en nature ainsi que les dons en numéraire. Vous pouvez également partager notre site web afin de permettre à d'autres volontaires de nous aider.
-            </p>
+            <p className="text-gray-600 mb-8">{tr.howToHelp.intro}</p>
 
             <div className="flex flex-col gap-6">
               {steps.map((step) => {

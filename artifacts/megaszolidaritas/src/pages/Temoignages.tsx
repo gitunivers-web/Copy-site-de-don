@@ -1,4 +1,5 @@
 import { Link } from "wouter";
+import { useLanguage } from "@/i18n/LanguageContext";
 
 const testimonials = [
   {

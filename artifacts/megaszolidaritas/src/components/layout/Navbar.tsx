@@ -1,18 +1,20 @@
 import { useState } from "react";
 import { Link, useLocation } from "wouter";
-
-const navItems = [
-  { label: "ACCUEIL", href: "/" },
-  { label: "PRÉSENTATION", href: "/presentation" },
-  { label: "NOS ACTIONS", href: "/nos-actions" },
-  { label: "OBTENIR UN DON", href: "/obtenir-un-don" },
-  { label: "TÉMOIGNAGES", href: "/temoignages" },
-  { label: "CONTACT", href: "/contact" },
-];
+import { useLanguage } from "@/i18n/LanguageContext";
 
 export function Navbar() {
   const [isOpen, setIsOpen] = useState(false);
   const [location] = useLocation();
+  const { tr } = useLanguage();
+
+  const navItems = [
+    { label: tr.nav.home, href: "/" },
+    { label: tr.nav.presentation, href: "/presentation" },
+    { label: tr.nav.actions, href: "/nos-actions" },
+    { label: tr.nav.getDonation, href: "/obtenir-un-don" },
+    { label: tr.nav.testimonials, href: "/temoignages" },
+    { label: tr.nav.contact, href: "/contact" },
+  ];
 
   return (
     <div className="bg-white shadow-md sticky top-0 z-50">
@@ -35,8 +37,7 @@ export function Navbar() {
               <li key={item.href}>
                 <Link href={item.href}>
                   <span
-                    data-testid={`nav-link-${item.label.toLowerCase()}`}
-                    className={`block px-4 py-2 text-sm font-semibold tracking-wide transition-colors cursor-pointer hover:text-orange-500 ${
+                    className={`block px-3 py-2 text-xs font-semibold tracking-wide transition-colors cursor-pointer hover:text-orange-500 ${
                       location === item.href
                         ? "text-orange-500 border-b-2 border-orange-500"
                         : "text-gray-700"
@@ -51,7 +52,6 @@ export function Navbar() {
 
           {/* Mobile menu button */}
           <button
-            data-testid="button-mobile-menu"
             className="lg:hidden p-2 rounded-md text-gray-600 hover:text-orange-500"
             onClick={() => setIsOpen(!isOpen)}
           >

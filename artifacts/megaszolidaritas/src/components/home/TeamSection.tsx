@@ -1,54 +1,45 @@
 import { Facebook, Twitter } from "lucide-react";
+import { useLanguage } from "@/i18n/LanguageContext";
 
 const team = [
   {
     name: "Susanne Klatten",
-    position: "Allemande",
     image: "https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=400&q=80&fit=crop&crop=face",
   },
   {
     name: "Van Haeften Sophie",
-    position: "Hollandaise",
     image: "https://images.unsplash.com/photo-1544005313-94ddf0286df2?w=400&q=80&fit=crop&crop=face",
   },
   {
     name: "Maria Giovanna Barilla",
-    position: "Italienne",
     image: "https://images.unsplash.com/photo-1487412720507-e7ab37603c6f?w=400&q=80&fit=crop&crop=face",
   },
   {
     name: "Ghermezian Pierre",
-    position: "Canadien",
     image: "https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?w=400&q=80&fit=crop&crop=face",
   },
   {
     name: "Christopher Johnson",
-    position: "Américain",
     image: "https://images.unsplash.com/photo-1570295999919-56ceb5ecca61?w=400&q=80&fit=crop&crop=face",
   },
 ];
 
 export function TeamSection() {
+  const { tr } = useLanguage();
+
   return (
     <section className="py-16 bg-white">
       <div className="max-w-7xl mx-auto px-4">
         <div className="text-center mb-12">
           <h2 className="text-3xl font-bold text-gray-800 mb-3">
-            <span className="text-orange-500">Notre</span> Équipe
+            <span className="text-orange-500">{tr.team.title1}</span> {tr.team.title2}
           </h2>
-          <p className="text-gray-500 text-lg">
-            Des volontaires dévoués qui œuvrent chaque jour pour la solidarité
-          </p>
+          <p className="text-gray-500 text-lg">{tr.team.subtitle}</p>
         </div>
 
         <div className="flex flex-wrap justify-center gap-6">
           {team.map((member, idx) => (
-            <div
-              key={idx}
-              className="text-center group"
-              style={{ width: "160px" }}
-              data-testid={`card-team-${idx}`}
-            >
+            <div key={idx} className="text-center group" style={{ width: "160px" }}>
               <div className="relative mb-3 mx-auto w-32 h-32 rounded-full overflow-hidden shadow-md">
                 <img
                   src={member.image}
@@ -65,7 +56,6 @@ export function TeamSection() {
                 </div>
               </div>
               <h3 className="font-bold text-gray-800 text-sm">{member.name}</h3>
-              <p className="text-xs text-orange-500">{member.position}</p>
             </div>
           ))}
         </div>

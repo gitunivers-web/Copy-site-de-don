@@ -1,7 +1,10 @@
 import { Link } from "wouter";
 import { Facebook, Twitter, MapPin, Mail, ArrowRight } from "lucide-react";
+import { useLanguage } from "@/i18n/LanguageContext";
 
 export function Footer() {
+  const { tr } = useLanguage();
+
   return (
     <footer className="bg-[#1a1a1a] text-gray-300">
       <div className="max-w-7xl mx-auto px-4 py-16">
@@ -16,16 +19,12 @@ export function Footer() {
               </div>
               <span className="font-bold text-white text-lg">MEGA SZOLIDARITÁS</span>
             </div>
-            <p className="text-sm leading-relaxed mb-3">
-              S'engager, c'est s'inscrire ensemble dans l'action, jour après jour pour construire ensemble un monde plus juste et plus solidaire.
-            </p>
-            <p className="text-sm leading-relaxed mb-4">
-              Suivez nous sur les réseaux sociaux et soutenez nos actions. Devenez notre donateur privilégié.
-            </p>
+            <p className="text-sm leading-relaxed mb-3">{tr.footer.about1}</p>
+            <p className="text-sm leading-relaxed mb-4">{tr.footer.about2}</p>
             <Link href="/presentation">
               <span className="flex items-center gap-1 text-orange-400 hover:text-orange-300 text-sm cursor-pointer transition-colors">
                 <ArrowRight className="w-4 h-4" />
-                En savoir plus
+                {tr.footer.learnMore}
               </span>
             </Link>
           </div>
@@ -33,17 +32,17 @@ export function Footer() {
           {/* Links */}
           <div>
             <h4 className="text-white font-bold text-sm tracking-wider uppercase mb-6 border-b border-gray-600 pb-2">
-              NOS LIENS
+              {tr.footer.linksTitle}
             </h4>
             <div className="grid grid-cols-2 gap-2">
               <div className="flex flex-col gap-2">
                 {[
-                  { label: "Accueil", href: "/" },
-                  { label: "Qui sommes nous ?", href: "/presentation" },
-                  { label: "Nos actions", href: "/nos-actions" },
-                  { label: "Agir avec nous", href: "/contact" },
+                  { label: tr.pageHeaders.home, href: "/" },
+                  { label: tr.nav.presentation, href: "/presentation" },
+                  { label: tr.nav.actions, href: "/nos-actions" },
+                  { label: tr.contactPage.engageTitle, href: "/contact" },
                 ].map((link) => (
-                  <Link key={link.href} href={link.href}>
+                  <Link key={link.href + link.label} href={link.href}>
                     <span className="text-sm text-gray-400 hover:text-orange-400 cursor-pointer transition-colors flex items-center gap-1">
                       <ArrowRight className="w-3 h-3" />
                       {link.label}
@@ -53,10 +52,10 @@ export function Footer() {
               </div>
               <div className="flex flex-col gap-2">
                 {[
-                  { label: "Témoignages", href: "/temoignages" },
-                  { label: "Nous contacter", href: "/contact" },
-                  { label: "Devenir donateur", href: "/obtenir-un-don" },
-                  { label: "Obtenir un don", href: "/obtenir-un-don" },
+                  { label: tr.nav.testimonials, href: "/temoignages" },
+                  { label: tr.nav.contact, href: "/contact" },
+                  { label: tr.donationCta.btn1, href: "/obtenir-un-don" },
+                  { label: tr.nav.getDonation, href: "/obtenir-un-don" },
                 ].map((link) => (
                   <Link key={link.href + link.label} href={link.href}>
                     <span className="text-sm text-gray-400 hover:text-orange-400 cursor-pointer transition-colors flex items-center gap-1">
@@ -72,7 +71,7 @@ export function Footer() {
           {/* Contact */}
           <div>
             <h4 className="text-white font-bold text-sm tracking-wider uppercase mb-6 border-b border-gray-600 pb-2">
-              NOTRE ADRESSE
+              {tr.footer.addressTitle}
             </h4>
             <ul className="flex flex-col gap-4">
               <li className="flex items-start gap-3">
@@ -104,10 +103,9 @@ export function Footer() {
         </div>
       </div>
 
-      {/* Bottom bar */}
       <div className="border-t border-gray-700 py-4">
         <div className="max-w-7xl mx-auto px-4 text-center text-xs text-gray-500">
-          © {new Date().getFullYear()} MEGA SZOLIDARITÁS — Tous droits réservés
+          © {new Date().getFullYear()} MEGA SZOLIDARITÁS — {tr.footer.copyright}
         </div>
       </div>
     </footer>
