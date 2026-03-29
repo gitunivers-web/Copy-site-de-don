@@ -41,6 +41,7 @@ const actions = [
 ];
 
 export default function NosActions() {
+  const { tr } = useLanguage();
   return (
     <>
       {/* Page Header */}
@@ -54,10 +55,10 @@ export default function NosActions() {
       >
         <div className="absolute inset-0 bg-black/60" />
         <div className="relative">
-          <h1 className="text-4xl font-bold mb-3">Nos Actions</h1>
+          <h1 className="text-4xl font-bold mb-3">{tr.pageHeaders.actions}</h1>
           <p className="text-gray-200">
-            <Link href="/"><span className="hover:text-orange-400 cursor-pointer">Accueil</span></Link>
-            {" > "} Nos Actions
+            <Link href="/"><span className="hover:text-orange-400 cursor-pointer">{tr.pageHeaders.home}</span></Link>
+            {" > "} {tr.pageHeaders.actions}
           </p>
         </div>
       </div>
