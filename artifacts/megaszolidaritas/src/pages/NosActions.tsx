@@ -1,47 +1,35 @@
 import { Link } from "wouter";
 import { useLanguage } from "@/i18n/LanguageContext";
 
-const actions = [
-  {
-    image: "https://images.unsplash.com/photo-1509099836639-18ba1795216d?w=700&q=80&fit=crop",
-    title: "Aide d'urgence aux sinistrés",
-    text: "En cas de catastrophes naturelles ou de crises humanitaires, nous intervenons rapidement pour apporter une aide matérielle et financière aux personnes touchées.",
-    category: "Urgence",
-  },
-  {
-    image: "https://images.unsplash.com/photo-1488521787991-ed7bbaae773c?w=700&q=80&fit=crop",
-    title: "Soutien aux familles démunies",
-    text: "Nous accompagnons les familles en situation de précarité en leur fournissant une aide alimentaire, vestimentaire et financière pour subvenir à leurs besoins essentiels.",
-    category: "Social",
-  },
-  {
-    image: "https://images.unsplash.com/photo-1576091160550-2173dba999ef?w=700&q=80&fit=crop",
-    title: "Accès aux soins médicaux",
-    text: "Nous finançons des opérations chirurgicales, des traitements médicaux et l'accès aux médicaments pour les personnes qui n'ont pas les moyens de se soigner.",
-    category: "Santé",
-  },
-  {
-    image: "https://images.unsplash.com/photo-1497486751825-1233686d5d80?w=700&q=80&fit=crop",
-    title: "Éducation et formation",
-    text: "Nous investissons dans l'éducation des enfants défavorisés et la formation professionnelle des adultes pour favoriser leur insertion sociale et économique.",
-    category: "Éducation",
-  },
-  {
-    image: "https://images.unsplash.com/photo-1531206715517-5c0ba140b2b8?w=700&q=80&fit=crop",
-    title: "Aide aux réfugiés",
-    text: "Nous apportons une assistance aux réfugiés et aux personnes déplacées en leur offrant un hébergement temporaire, des vivres et un accompagnement administratif.",
-    category: "Réfugiés",
-  },
-  {
-    image: "https://images.unsplash.com/photo-1552664730-d307ca884978?w=700&q=80&fit=crop",
-    title: "Insertion professionnelle",
-    text: "Nous aidons les personnes sans emploi à retrouver un travail grâce à nos programmes de formation, d'orientation professionnelle et de mise en relation avec des employeurs.",
-    category: "Emploi",
-  },
+const images = [
+  "https://images.unsplash.com/photo-1509099836639-18ba1795216d?w=700&q=80&fit=crop",
+  "https://images.unsplash.com/photo-1488521787991-ed7bbaae773c?w=700&q=80&fit=crop",
+  "https://images.unsplash.com/photo-1576091160550-2173dba999ef?w=700&q=80&fit=crop",
+  "https://images.unsplash.com/photo-1497486751825-1233686d5d80?w=700&q=80&fit=crop",
+  "https://images.unsplash.com/photo-1531206715517-5c0ba140b2b8?w=700&q=80&fit=crop",
+  "https://images.unsplash.com/photo-1552664730-d307ca884978?w=700&q=80&fit=crop",
 ];
 
 export default function NosActions() {
   const { tr } = useLanguage();
+  const na = tr.nosActionsPage;
+
+  const actions = [
+    { image: images[0], title: na.a1title, text: na.a1text, category: na.a1cat },
+    { image: images[1], title: na.a2title, text: na.a2text, category: na.a2cat },
+    { image: images[2], title: na.a3title, text: na.a3text, category: na.a3cat },
+    { image: images[3], title: na.a4title, text: na.a4text, category: na.a4cat },
+    { image: images[4], title: na.a5title, text: na.a5text, category: na.a5cat },
+    { image: images[5], title: na.a6title, text: na.a6text, category: na.a6cat },
+  ];
+
+  const stats = [
+    { value: "500+", label: na.stat1label },
+    { value: "20+", label: na.stat2label },
+    { value: "150K€", label: na.stat3label },
+    { value: "100%", label: na.stat4label },
+  ];
+
   return (
     <>
       {/* Page Header */}
@@ -68,11 +56,9 @@ export default function NosActions() {
         <div className="max-w-7xl mx-auto px-4">
           <div className="text-center mb-12">
             <h2 className="text-3xl font-bold text-gray-800 mb-3">
-              <span className="text-orange-500">Nos</span> domaines d'intervention
+              <span className="text-orange-500">{na.sectionTitle1}</span> {na.sectionTitle2}
             </h2>
-            <p className="text-gray-500 text-lg max-w-2xl mx-auto">
-              MEGA SZOLIDARITÁS intervient dans de nombreux domaines pour apporter une aide concrète aux personnes en difficulté
-            </p>
+            <p className="text-gray-500 text-lg max-w-2xl mx-auto">{na.sectionSubtitle}</p>
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
@@ -98,9 +84,7 @@ export default function NosActions() {
                   <h3 className="font-bold text-gray-800 text-lg mb-2 group-hover:text-orange-500 transition-colors">
                     {action.title}
                   </h3>
-                  <p className="text-sm text-gray-600 leading-relaxed">
-                    {action.text}
-                  </p>
+                  <p className="text-sm text-gray-600 leading-relaxed">{action.text}</p>
                 </div>
               </div>
             ))}
@@ -112,12 +96,7 @@ export default function NosActions() {
       <section className="py-16 bg-orange-500">
         <div className="max-w-7xl mx-auto px-4">
           <div className="grid grid-cols-2 md:grid-cols-4 gap-8 text-center text-white">
-            {[
-              { value: "500+", label: "Bénéficiaires aidés" },
-              { value: "20+", label: "Pays d'intervention" },
-              { value: "150K€", label: "Don maximum gratuit" },
-              { value: "100%", label: "Gratuit, sans remboursement" },
-            ].map((stat, idx) => (
+            {stats.map((stat, idx) => (
               <div key={idx} data-testid={`stat-${idx}`}>
                 <p className="text-4xl font-bold mb-2">{stat.value}</p>
                 <p className="text-orange-100 text-sm">{stat.label}</p>

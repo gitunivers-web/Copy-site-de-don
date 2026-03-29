@@ -1,59 +1,31 @@
 import { Link } from "wouter";
 import { useLanguage } from "@/i18n/LanguageContext";
 
-const testimonials = [
-  {
-    name: "Hugo Schulz",
-    country: "Allemand",
-    year: "2012",
-    amount: "30.000 EUR",
-    image: "https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?w=200&q=80&fit=crop&crop=face",
-    text: "Je suis Hugo Schulz, de nationalité allemande. J'ai connu cette fondation en 2012 lorsque j'avais des problèmes financiers avec ma banque, j'avais des dettes et j'étais interdit bancaire. Cette fondation m'a soutenu et m'a aidé avec un fonds de 30.000 EUR gratuit sans me demander de remboursement. Depuis ce jour, je soutiens cette fondation et je les remercie pour leur bienfait.",
-  },
-  {
-    name: "Helene Buglioni",
-    country: "Italienne",
-    year: "2018",
-    amount: "Soin médical",
-    image: "https://images.unsplash.com/photo-1438761681033-6461ffad8d80?w=200&q=80&fit=crop&crop=face",
-    text: "Je suis HELENE BUGLIONI de nationalité italienne. Cette fondation m'a aidé lorsque j'avais le cancer de l'utérus en 2018 et je devais être opérée alors que je n'avais pas les moyens financiers pour le faire. Mais un ami m'a parlé d'eux et j'ai fait ma demande sans aucun espoir qu'elle puisse m'aider, mais après un mois j'ai eu leur soutien financier et grâce à eux je vais bien, raison pour laquelle je témoigne ma gratitude et je souhaite longue vie à la fondation.",
-  },
-  {
-    name: "Joakim Greger",
-    country: "Suédois",
-    year: "2018",
-    amount: "150.000 EUR",
-    image: "https://images.unsplash.com/photo-1500648767791-00dcc994a43e?w=200&q=80&fit=crop&crop=face",
-    text: "Je suis Joakim Greger de nationalité suédoise, opérateur économique. Un ami m'a parlé de cette fondation lorsque j'avais des problèmes d'impôts. Ma maison était presque saisie, mon entreprise ne fonctionnait plus, mais en demandant leur aide, j'ai reçu un montant de 150.000 EUR gratuitement sans remboursement et je peux vous assurer que depuis 2018, mon entreprise fonctionne à nouveau et je suis devenu membre donateur VIP de cette fondation.",
-  },
-  {
-    name: "Antoni Gaetano",
-    country: "Italien",
-    year: "2019",
-    amount: "Aide professionnelle",
-    image: "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=200&q=80&fit=crop&crop=face",
-    text: "Je suis Antoni Gaetano de nationalité italienne, j'étais licencié au travail lorsque j'ai connu cette fondation sur l'internet, mais avec des doutes, j'ai contacté cette fondation pour avoir de l'aide et quelques semaines plus tard, j'ai eu un soutien important et aujourd'hui j'ai mon propre salon de beauté et je suis à nouveau heureux avec ma famille.",
-  },
-  {
-    name: "Marie Dupont",
-    country: "Française",
-    year: "2020",
-    amount: "15.000 EUR",
-    image: "https://images.unsplash.com/photo-1544005313-94ddf0286df2?w=200&q=80&fit=crop&crop=face",
-    text: "Suite à un divorce difficile et des difficultés financières importantes, j'ai sollicité l'aide de MEGA SZOLIDARITÁS. Grâce à leur soutien, j'ai pu payer mes dettes et repartir de zéro. Je recommande vivement cette fondation à toute personne dans le besoin. Leur professionnalisme et leur humanité m'ont profondément touchée.",
-  },
-  {
-    name: "Carlos Mendez",
-    country: "Espagnol",
-    year: "2021",
-    amount: "45.000 EUR",
-    image: "https://images.unsplash.com/photo-1570295999919-56ceb5ecca61?w=200&q=80&fit=crop&crop=face",
-    text: "Mon entreprise était au bord de la faillite et je n'avais plus aucun recours. C'est un ami qui m'a parlé de cette fondation. J'étais très sceptique au départ, mais après avoir reçu le soutien financier promis, j'ai pu redresser mon activité. Aujourd'hui, je suis moi-même donateur pour aider d'autres personnes comme moi.",
-  },
+const testimonialsImages = [
+  "https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?w=200&q=80&fit=crop&crop=face",
+  "https://images.unsplash.com/photo-1438761681033-6461ffad8d80?w=200&q=80&fit=crop&crop=face",
+  "https://images.unsplash.com/photo-1500648767791-00dcc994a43e?w=200&q=80&fit=crop&crop=face",
+  "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=200&q=80&fit=crop&crop=face",
+  "https://images.unsplash.com/photo-1544005313-94ddf0286df2?w=200&q=80&fit=crop&crop=face",
+  "https://images.unsplash.com/photo-1570295999919-56ceb5ecca61?w=200&q=80&fit=crop&crop=face",
 ];
+
+const names = ["Hugo Schulz", "Helene Buglioni", "Joakim Greger", "Antoni Gaetano", "Marie Dupont", "Carlos Mendez"];
+const years = ["2012", "2018", "2018", "2019", "2020", "2021"];
 
 export default function Temoignages() {
   const { tr } = useLanguage();
+  const tp = tr.temoignagesPage;
+
+  const testimonials = [
+    { name: names[0], country: tp.t1country, year: years[0], amount: tp.t1amount, image: testimonialsImages[0], text: tp.t1text },
+    { name: names[1], country: tp.t2country, year: years[1], amount: tp.t2amount, image: testimonialsImages[1], text: tp.t2text },
+    { name: names[2], country: tp.t3country, year: years[2], amount: tp.t3amount, image: testimonialsImages[2], text: tp.t3text },
+    { name: names[3], country: tp.t4country, year: years[3], amount: tp.t4amount, image: testimonialsImages[3], text: tp.t4text },
+    { name: names[4], country: tp.t5country, year: years[4], amount: tp.t5amount, image: testimonialsImages[4], text: tp.t5text },
+    { name: names[5], country: tp.t6country, year: years[5], amount: tp.t6amount, image: testimonialsImages[5], text: tp.t6text },
+  ];
+
   return (
     <>
       {/* Page Header */}
@@ -79,11 +51,9 @@ export default function Temoignages() {
         <div className="max-w-7xl mx-auto px-4">
           <div className="text-center mb-12">
             <h2 className="text-3xl font-bold text-gray-800 mb-3">
-              Ce que disent <span className="text-orange-500">nos bénéficiaires</span>
+              {tp.sectionTitle1} <span className="text-orange-500">{tp.sectionTitle2}</span>
             </h2>
-            <p className="text-gray-500 text-lg max-w-2xl mx-auto">
-              Des centaines de personnes ont bénéficié de notre aide à travers le monde. Voici quelques-uns de leurs témoignages.
-            </p>
+            <p className="text-gray-500 text-lg max-w-2xl mx-auto">{tp.sectionSubtitle}</p>
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
@@ -103,12 +73,8 @@ export default function Temoignages() {
                     <h3 className="font-bold text-gray-800">{t.name}</h3>
                     <p className="text-sm text-orange-500">{t.country}</p>
                     <div className="flex items-center gap-3 mt-1">
-                      <span className="text-xs bg-gray-100 text-gray-600 px-2 py-0.5 rounded">
-                        {t.year}
-                      </span>
-                      <span className="text-xs bg-orange-50 text-orange-600 px-2 py-0.5 rounded font-medium">
-                        {t.amount}
-                      </span>
+                      <span className="text-xs bg-gray-100 text-gray-600 px-2 py-0.5 rounded">{t.year}</span>
+                      <span className="text-xs bg-orange-50 text-orange-600 px-2 py-0.5 rounded font-medium">{t.amount}</span>
                     </div>
                   </div>
                 </div>
